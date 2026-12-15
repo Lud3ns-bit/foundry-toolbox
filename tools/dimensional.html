@@ -166,10 +166,11 @@ for common engineering shapes.
 <div class="field">
     <label>CALCULATION TYPE</label>
     <select id="type" onchange="updateFields()">
-        <option value="pipe">Pipe / Hollow Cylinder</option>
-        <option value="round">Solid Round Bar</option>
-        <option value="plate">Rectangular Plate</option>
-    </select>
+    <option value="pipe">Pipe / Hollow Cylinder</option>
+    <option value="round">Solid Round Bar</option>
+    <option value="square">Square Bar</option>
+    <option value="plate">Rectangular Plate</option>
+</select>
 </div>
 
 <div class="field">
@@ -237,6 +238,7 @@ for common engineering shapes.
 
 <script>
 
+
 function updateFields() {
 
     const type = document.getElementById("type").value;
@@ -248,30 +250,33 @@ function updateFields() {
     const labelB = document.getElementById("labelB");
     const labelC = document.getElementById("labelC");
 
-    fieldB.style.display = type === "round" ? "none" : "block";
+    fieldB.style.display =
+        (type === "round" || type === "square") ? "none" : "block";
+
     fieldC.style.display = "block";
 
     if (type === "pipe") {
-
         labelA.textContent = "OUTER DIAMETER (mm)";
         labelB.textContent = "INNER DIAMETER (mm)";
         labelC.textContent = "PIPE LENGTH (mm)";
 
     } else if (type === "round") {
-
         labelA.textContent = "BAR DIAMETER (mm)";
         labelC.textContent = "BAR LENGTH (mm)";
 
-    } else {
+    } else if (type === "square") {
+        labelA.textContent = "SQUARE SIDE (mm)";
+        labelC.textContent = "BAR LENGTH (mm)";
 
+    } else {
         labelA.textContent = "PLATE WIDTH (mm)";
         labelB.textContent = "PLATE LENGTH (mm)";
         labelC.textContent = "PLATE THICKNESS (mm)";
-
     }
 
     document.getElementById("result").style.display = "none";
 }
+
 
 function calculate() {
 
@@ -308,10 +313,15 @@ function calculate() {
         volume = (Math.PI / 4) *
             (a * a - b * b) * c;
 
+    
     } else if (type === "round") {
 
-        volume = (Math.PI / 4) *
-            a * a * c;
+        volume = (Math.PI / 4) * a * a * c;
+
+    } else if (type === "square") {
+
+        // Square bar volume
+        volume = a * a * c;
 
     } else {
 
@@ -321,8 +331,8 @@ function calculate() {
         }
 
         volume = a * b * c;
-
     }
+
 
     // Volume: mm³ to m³
     const volumeM3 = volume / 1000000000;
