@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shrinkage Calculator | Foundry Toolbox</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #151c25;
+      --panel2: #1c2632;
+      --border: #2b3948;
+      --text: #e8edf3;
+      --muted: #91a0b1;
+      --accent: #f59e0b;
+      --green: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    .container { max-width: 1000px; margin: auto; }
+
+    header { margin-bottom: 28px; }
+
+    .back {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    h1 { margin-bottom: 8px; font-size: 30px; }
+    .subtitle { color: var(--muted); line-height: 1.5; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    h2 { font-size: 18px; margin-top: 0; }
+
+    label {
+      display: block;
+      margin: 17px 0 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    input:focus, select:focus {
+      outline: 1px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .grid-input {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 22px;
+      background: var(--accent);
+      color: #111827;
+      border: none;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover { background: #fbbf24; }
+
+    .result {
+      background: #101923;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 15px;
+      margin-top: 14px;
+    }
+
+    .result-label { color: var(--muted); font-size: 13px; }
+
+    .result-value {
+      font-size: 25px;
+      font-weight: bold;
+      color: var(--green);
+      margin-top: 7px;
+    }
+
+    .formula {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 18px;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 13px;
+      border-left: 3px solid var(--accent);
+      background: #211b10;
+      color: #e8d4ad;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 15px; }
+      .layout { grid-template-columns: 1fr; }
+      .grid-input { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <a class="back" href="../index.html">← Back to Dashboard</a>
+    <h1>Shrinkage Calculator</h1>
+    <p class="subtitle">Calculate pattern dimensions by applying casting shrinkage allowance.</p>
+  </header>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Input Parameters</h2>
+
+      <label for="material">Casting Material</label>
+      <select id="material" onchange="setShrinkage()">
+        <option value="1">Gray Cast Iron (FC)</option>
+        <option value="1.5">Ductile Cast Iron (FCD)</option>
+        <option value="2">Cast Steel</option>
+        <option value="1.3">Aluminium Alloy</option>
+        <option value="1.5">Brass</option>
+        <option value="1.5">Bronze</option>
+        <option value="custom">Custom</option>
+      </select>
+
+      <label for="shrinkage">Shrinkage Allowance (%)</label>
+      <input type="number" id="shrinkage" value="1" min="0" step="0.01">
+
+      <label>Casting Dimensions (mm)</label>
+      <div class="grid-input">
+        <div>
+          <label for="length">Length</label>
+          <input type="number" id="length" placeholder="Length" min="0" step="any">
+        </div>
+        <div>
+          <label for="width">Width</label>
+          <input type="number" id="width" placeholder="Width" min="0" step="any">
+        </div>
+        <div>
+          <label for="height">Height</label>
+          <input type="number" id="height" placeholder="Height" min="0" step="any">
+        </div>
+      </div>
+
+      <button onclick="calculate()">Calculate Shrinkage</button>
+      <button onclick="resetCalculator()" style="background:#344253;color:#fff;margin-top:10px;">Reset</button>
+    </section>
+
+    <section class="panel">
+      <h2>Pattern Dimensions</h2>
+      <p class="subtitle">Required pattern dimensions after shrinkage compensation.</p>
+
+      <div class="result">
+        <div class="result-label">Pattern Length</div>
+        <div class="result-value" id="resultLength">— mm</div>
+      </div>
+
+      <div class="result">
+        <div class="result-label">Pattern Width</div>
+        <div class="result-value" id="resultWidth">— mm</div>
+      </div>
+
+      <div class="result">
+        <div class="result-label">Pattern Height</div>
+        <div class="result-value" id="resultHeight">— mm</div>
+      </div>
+
+      <div class="formula">
+        <strong>Formula:</strong><br>
+        Pattern Dimension = Casting Dimension × (1 + Shrinkage / 100)
+      </div>
+
+      <div class="note">
+        <strong>Important:</strong> Shrinkage values are starting references only.
+        Actual allowances depend on alloy composition, casting process, geometry,
+        moulding system, and foundry practice. Confirm the value using your
+        foundry's standards or trial castings.
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  function setShrinkage() {
+    const material = document.getElementById("material").value;
+    if (material !== "custom") {
+      document.getElementById("shrinkage").value = material;
+    }
+  }
+
+  function calculate() {
+    const shrinkage = Number(document.getElementById("shrinkage").value);
+    const length = Number(document.getElementById("length").value);
+    const width = Number(document.getElementById("width").value);
+    const height = Number(document.getElementById("height").value);
+
+    if (
+      !Number.isFinite(shrinkage) || shrinkage < 0 ||
+      !Number.isFinite(length) || length <= 0 ||
+      !Number.isFinite(width) || width <= 0 ||
+      !Number.isFinite(height) || height <= 0
+    ) {
+      alert("Please enter valid positive dimensions and a non-negative shrinkage value.");
+      return;
+    }
+
+    const factor = 1 + shrinkage / 100;
+
+    document.getElementById("resultLength").textContent =
+      (length * factor).toFixed(2) + " mm";
+
+    document.getElementById("resultWidth").textContent =
+      (width * factor).toFixed(2) + " mm";
+
+    document.getElementById("resultHeight").textContent =
+      (height * factor).toFixed(2) + " mm";
+  }
+
+  function resetCalculator() {
+    document.getElementById("material").value = "1";
+    document.getElementById("shrinkage").value = "1";
+    document.getElementById("length").value = "";
+    document.getElementById("width").value = "";
+    document.getElementById("height").value = "";
+
+    document.getElementById("resultLength").textContent = "— mm";
+    document.getElementById("resultWidth").textContent = "— mm";
+    document.getElementById("resultHeight").textContent = "— mm";
+  }
+</script>
+</body>
+</html>
