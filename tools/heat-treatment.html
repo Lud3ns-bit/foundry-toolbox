@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Heat Treatment | Foundry Toolbox</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+.ht-container {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 25px;
+}
+
+.ht-heading {
+    margin-bottom: 30px;
+}
+
+.ht-heading h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+}
+
+.ht-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.ht-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.ht-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.ht-card:hover,
+.ht-card.active {
+    border-color: var(--orange);
+    background: var(--panel-hover);
+}
+
+.ht-card span {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ht-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    margin: 15px 0 8px;
+}
+
+.ht-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ht-detail {
+    margin-top: 25px;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--orange);
+}
+
+.ht-detail h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.ht-detail p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.ht-detail h3 {
+    color: var(--orange);
+    font-size: 13px;
+    margin: 20px 0 10px;
+}
+
+.ht-detail ul {
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.notice {
+    margin-top: 25px;
+    padding: 20px;
+    background: #252019;
+    border-left: 4px solid var(--orange);
+    color: #e6c8a7;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.back {
+    color: var(--orange);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    .ht-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ht-container {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">FOUNDRY<span> TOOLBOX</span></div>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">Categories</a>
+    </nav>
+</header>
+
+<main class="ht-container">
+
+<a href="../index.html" class="back">
+← BACK TO DASHBOARD
+</a>
+
+<div class="ht-heading">
+    <p class="eyebrow">MODULE 03 / METALLURGY</p>
+    <h1>HEAT TREATMENT CENTER</h1>
+    <p>
+        Explore industrial heat treatment processes,
+        metallurgical principles and material references.
+    </p>
+</div>
+
+<div class="ht-grid">
+
+    <div class="ht-card active" onclick="showProcess('hardening',this)">
+        <span>01 / HARDENING</span>
+        <h3>Hardening</h3>
+        <p>Increase material hardness and wear resistance.</p>
+    </div>
+
+    <div class="ht-card" onclick="showProcess('tempering',this)">
+        <span>02 / TEMPERING</span>
+        <h3>Tempering</h3>
+        <p>Adjust hardness, strength and toughness.</p>
+    </div>
+
+    <div class="ht-card" onclick="showProcess('annealing',this)">
+        <span>03 / ANNEALING</span>
+        <h3>Annealing</h3>
+        <p>Reduce hardness and improve machinability.</p>
+    </div>
+
+    <div class="ht-card" onclick="showProcess('normalizing',this)">
+        <span>04 / NORMALIZING</span>
+        <h3>Normalizing</h3>
+        <p>Refine microstructure and improve uniformity.</p>
+    </div>
+
+    <div class="ht-card" onclick="showProcess('quenching',this)">
+        <span>05 / QUENCHING</span>
+        <h3>Quenching Media</h3>
+        <p>Understand cooling media and their characteristics.</p>
+    </div>
+
+    <div class="ht-card" onclick="showProcess('materials',this)">
+        <span>06 / MATERIALS</span>
+        <h3>Material Reference</h3>
+        <p>Explore heat treatment considerations by material grade.</p>
+    </div>
+
+</div>
+
+<section class="ht-detail" id="detail">
+
+    <h2 id="detailTitle">HARDENING</h2>
+
+    <p id="detailDescription">
+        Hardening is a heat treatment process used to increase
+        material hardness and wear resistance.
+    </p>
+
+    <h3>PROCESS OVERVIEW</h3>
+
+    <ul id="detailList">
+        <li>Heat material according to its grade and specification.</li>
+        <li>Hold at the required temperature for the appropriate time.</li>
+        <li>Cool using a suitable quenching medium.</li>
+        <li>Perform tempering when required by the process specification.</li>
+    </ul>
+
+</section>
+
+<div class="notice">
+    IMPORTANT: Heat treatment parameters depend on material grade,
+    chemical composition, section thickness, furnace conditions
+    and required mechanical properties. Always verify temperatures,
+    holding times and cooling procedures against the applicable
+    material standard or qualified heat treatment procedure.
+</div>
+
+</main>
+
+<script>
+
+const processes = {
+
+hardening: {
+    title: "HARDENING",
+    description: "Hardening increases hardness and wear resistance. For suitable steels, the process commonly involves austenitizing followed by controlled rapid cooling.",
+    list: [
+        "Identify the exact material grade.",
+        "Determine the appropriate austenitizing temperature.",
+        "Control soaking time based on section thickness.",
+        "Select a suitable quenching medium.",
+        "Verify hardness and perform tempering when required."
+    ]
+},
+
+tempering: {
+    title: "TEMPERING",
+    description: "Tempering is performed after hardening to reduce brittleness and obtain a suitable balance of hardness, strength and toughness.",
+    list: [
+        "Confirm the initial hardened condition.",
+        "Select tempering temperature based on required properties.",
+        "Control holding time and furnace uniformity.",
+        "Cool according to the approved procedure.",
+        "Verify final hardness and mechanical properties."
+    ]
+},
+
+annealing: {
+    title: "ANNEALING",
+    description: "Annealing is used to soften suitable materials, improve machinability and reduce residual stresses.",
+    list: [
+        "Identify material composition.",
+        "Select the appropriate annealing method.",
+        "Heat to the specified temperature.",
+        "Control holding time.",
+        "Apply the specified controlled cooling procedure."
+    ]
+},
+
+normalizing: {
+    title: "NORMALIZING",
+    description: "Normalizing generally involves heating steel into its specified transformation range followed by cooling in still air.",
+    list: [
+        "Confirm material grade.",
+        "Heat to the specified normalizing temperature.",
+        "Hold until the required thermal condition is achieved.",
+        "Cool in still air under controlled conditions.",
+        "Inspect the resulting microstructure and hardness."
+    ]
+},
+
+quenching: {
+    title: "QUENCHING MEDIA",
+    description: "Quenching media control the cooling rate during heat treatment. Selection affects hardness, distortion and cracking risk.",
+    list: [
+        "Water: generally high cooling severity.",
+        "Oil: generally lower cooling severity than water.",
+        "Polymer solution: cooling behavior depends on concentration and conditions.",
+        "Air or gas: used for suitable hardenable materials and processes.",
+        "Salt or specialized media: used in specific industrial processes."
+    ]
+},
+
+materials: {
+    title: "MATERIAL REFERENCE",
+    description: "Heat treatment response varies according to chemical composition, hardenability and material condition.",
+    list: [
+        "AISI 4140: alloy steel commonly used for quenching and tempering.",
+        "AISI 1045: medium-carbon steel with heat treatment limitations based on section size.",
+        "FCD: ductile iron requires grade-specific treatment procedures.",
+        "Manganese Steel: commonly treated by solution treatment and rapid cooling.",
+        "Always check the applicable material specification."
+    ]
+}
+
+};
+
+function showProcess(type, element) {
+
+    const process = processes[type];
+
+    document.querySelectorAll(".ht-card").forEach(card => {
+        card.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    document.getElementById("detailTitle").textContent =
+        process.title;
+
+    document.getElementById("detailDescription").textContent =
+        process.description;
+
+    const list = document.getElementById("detailList");
+
+    list.innerHTML = "";
+
+    process.list.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+
+    document.getElementById("detail").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
