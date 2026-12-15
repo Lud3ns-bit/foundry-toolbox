@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casting Calculator | Foundry Toolbox</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .calculator {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 35px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+        }
+
+        .calculator h1 {
+            font-family: 'Barlow Condensed';
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .calculator p {
+            color: var(--muted);
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--orange);
+        }
+
+        .field input, .field select {
+            width: 100%;
+            padding: 14px;
+            background: #101214;
+            border: 1px solid var(--border);
+            color: white;
+            outline: none;
+        }
+
+        .field input:focus, .field select:focus {
+            border-color: var(--orange);
+        }
+
+        .calc-button {
+            width: 100%;
+            padding: 16px;
+            background: var(--orange);
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 25px;
+            background: #101214;
+            border-left: 4px solid var(--orange);
+            display: none;
+        }
+
+        .result h2 {
+            color: var(--orange);
+            margin-bottom: 15px;
+        }
+
+        .result strong {
+            color: white;
+        }
+
+        .back {
+            display: inline-block;
+            color: var(--orange);
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">FOUNDRY<span> TOOLBOX</span></div>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">Tools</a>
+    </nav>
+</header>
+
+<main class="calculator">
+
+    <a href="../index.html" class="back">← BACK TO DASHBOARD</a>
+
+    <p class="eyebrow">MODULE 01 / CASTING</p>
+
+    <h1>CASTING CALCULATOR</h1>
+
+    <p>Calculate casting weight and estimated molten metal requirements.</p>
+
+    <div class="field">
+        <label>VOLUME (cm³)</label>
+        <input type="number" id="volume" placeholder="Example: 1000" min="0" step="any">
+    </div>
+
+    <div class="field">
+        <label>MATERIAL</label>
+        <select id="material">
+            <option value="7.1">FCD / Ductile Iron (7.1 g/cm³)</option>
+            <option value="7.2">FC / Gray Iron (7.2 g/cm³)</option>
+            <option value="7.85">Steel (7.85 g/cm³)</option>
+            <option value="2.7">Aluminium (2.7 g/cm³)</option>
+            <option value="8.9">Copper (8.9 g/cm³)</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>METAL ALLOWANCE (%)</label>
+        <input type="number" id="allowance" value="15" min="0" step="any">
+    </div>
+
+    <div class="field">
+        <label>NUMBER OF CASTINGS</label>
+        <input type="number" id="quantity" value="1" min="1" step="1">
+    </div>
+
+    <button class="calc-button" onclick="calculate()">
+        CALCULATE NOW →
+    </button>
+
+    <div class="result" id="result">
+        <h2>CALCULATION RESULT</h2>
+        <p>Net casting weight: <strong id="net"></strong></p>
+        <p>Metal per casting: <strong id="gross"></strong></p>
+        <p>Total metal required: <strong id="total"></strong></p>
+    </div>
+
+</main>
+
+<script>
+function calculate() {
+
+    const volume = parseFloat(document.getElementById("volume").value);
+    const density = parseFloat(document.getElementById("material").value);
+    const allowance = parseFloat(document.getElementById("allowance").value);
+    const quantity = parseInt(document.getElementById("quantity").value);
+
+    if (
+        !Number.isFinite(volume) || volume <= 0 ||
+        !Number.isFinite(density) || density <= 0 ||
+        !Number.isFinite(allowance) || allowance < 0 ||
+        !Number.isSafeInteger(quantity) || quantity < 1
+    ) {
+        alert("Please enter valid positive values.");
+        return;
+    }
+
+    const netWeight = volume * density / 1000;
+    const grossWeight = netWeight * (1 + allowance / 100);
+    const totalWeight = grossWeight * quantity;
+
+    document.getElementById("net").textContent =
+        netWeight.toFixed(3) + " kg";
+
+    document.getElementById("gross").textContent =
+        grossWeight.toFixed(3) + " kg";
+
+    document.getElementById("total").textContent =
+        totalWeight.toFixed(3) + " kg";
+
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
