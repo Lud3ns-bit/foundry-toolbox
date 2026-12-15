@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimensional Calculator | Foundry Toolbox</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+.calculator {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.calculator h1 {
+    font-family: 'Barlow Condensed';
+    font-size: 42px;
+}
+
+.calculator p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0 25px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    color: var(--orange);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.field input, .field select {
+    width: 100%;
+    padding: 14px;
+    background: #101214;
+    border: 1px solid var(--border);
+    color: white;
+}
+
+.field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+.calc-button {
+    width: 100%;
+    padding: 16px;
+    background: var(--orange);
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: #101214;
+    border-left: 4px solid var(--orange);
+}
+
+.result h2 {
+    color: var(--orange);
+    margin-bottom: 15px;
+}
+
+.result p {
+    margin: 12px 0;
+}
+
+.result strong {
+    color: white;
+}
+
+.back {
+    color: var(--orange);
+    text-decoration: none;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">FOUNDRY<span> TOOLBOX</span></div>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">Tools</a>
+    </nav>
+</header>
+
+<main class="calculator">
+
+<a href="../index.html" class="back">← BACK TO DASHBOARD</a>
+
+<p class="eyebrow">MODULE 02 / DIMENSIONAL ENGINEERING</p>
+
+<h1>DIMENSIONAL CALCULATOR</h1>
+
+<p>Calculate material weight based on engineering dimensions.</p>
+
+<div class="field">
+<label>CALCULATION TYPE</label>
+<select id="type" onchange="updateFields()">
+<option value="pipe">Pipe / Hollow Cylinder</option>
+<option value="round">Solid Round Bar</option>
+<option value="plate">Rectangular Plate</option>
+</select>
+</div>
+
+<div class="field">
+<label>MATERIAL</label>
+<select id="density">
+<option value="7.85">Carbon Steel - 7850 kg/m³</option>
+<option value="7.1">FCD - 7100 kg/m³</option>
+<option value="7.2">Gray Iron - 7200 kg/m³</option>
+<option value="2.7">Aluminium - 2700 kg/m³</option>
+<option value="8.9">Copper - 8900 kg/m³</option>
+<option value="7.85">AISI 4140 - 7850 kg/m³</option>
+</select>
+</div>
+
+<div class="field">
+<label>OUTER DIAMETER / WIDTH (mm)</label>
+<input type="number" id="a" placeholder="Example: 100">
+</div>
+
+<div class="field" id="secondField">
+<label>INNER DIAMETER (mm)</label>
+<input type="number" id="b" placeholder="Example: 80">
+</div>
+
+<div class="field">
+<label>LENGTH / HEIGHT (mm)</label>
+<input type="number" id="c" placeholder="Example: 1000">
+</div>
+
+<div class="field" id="thirdField" style="display:none">
+<label>PLATE THICKNESS (mm)</label>
+<input type="number" id="d" placeholder="Example: 10">
+</div>
+
+<button class="calc-button" onclick="calculate()">
+CALCULATE NOW →
+</button>
+
+<div class="result" id="result">
+<h2>CALCULATION RESULT</h2>
+<p>Volume: <strong id="volume"></strong></p>
+<p>Material Weight: <strong id="weight"></strong></p>
+</div>
+
+</main>
+
+<script>
+
+function updateFields() {
+    const type = document.getElementById("type").value;
+
+    document.getElementById("secondField").style.display =
+        type === "round" ? "none" : "block";
+
+    document.getElementById("thirdField").style.display =
+        type === "plate" ? "block" : "none";
+
+    const label = document.querySelector("#secondField label");
+
+    if (type === "plate") {
+        document.querySelector(".field:nth-of-type(4) label").textContent =
+            "PLATE LENGTH (mm)";
+        label.textContent = "PLATE WIDTH (mm)";
+    } else if (type === "pipe") {
+        document.querySelector(".field:nth-of-type(4) label").textContent =
+            "INNER DIAMETER (mm)";
+        label.textContent = "INNER DIAMETER (mm)";
+    }
+
+    if (type === "round") {
+        document.querySelector(".field:nth-of-type(4) label").textContent =
+            "INNER DIAMETER (mm)";
+    }
+}
+
+function calculate() {
+    const type = document.getElementById("type").value;
+    const density = Number(document.getElementById("density").value);
+    const a = Number(document.getElementById("a").value);
+    const b = Number(document.getElementById("b").value);
+    const c = Number(document.getElementById("c").value);
+    const d = Number(document.getElementById("d").value);
+
+    if (!Number.isFinite(a) || a <= 0 ||
+        !Number.isFinite(c) || c <= 0 ||
+        !Number.isFinite(density) || density <= 0) {
+        alert("Please enter valid positive dimensions.");
+        return;
+    }
+
+    let volume;
+
+    if (type === "pipe") {
+        if (!Number.isFinite(b) || b < 0 || b >= a) {
+            alert("Inner diameter must be smaller than outer diameter.");
+            return;
+        }
+
+        volume = Math.PI / 4 * (a*a - b*b) * c;
+    }
+
+    else if (type === "round") {
+        volume = Math.PI / 4 * a*a * c;
+    }
+
+    else {
+        if (!Number.isFinite(b) || b <= 0 ||
+            !Number.isFinite(d) || d <= 0) {
+            alert("Enter valid plate width and thickness.");
+            return;
+        }
+
+        volume = a * b * d;
+    }
+
+    const volumeCm3 = volume / 1000;
+    const weight = volumeCm3 * density / 1000;
+
+    document.getElementById("volume").textContent =
+        volumeCm3.toFixed(3) + " cm³";
+
+    document.getElementById("weight").textContent =
+        weight.toFixed(3) + " kg";
+
+    document.getElementById("result").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
