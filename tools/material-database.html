@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Database | Foundry Toolbox</title>
+
+<style>
+:root {
+  --bg:#0b0f14;
+  --panel:#151c25;
+  --panel2:#1c2632;
+  --border:#2b3948;
+  --text:#e8edf3;
+  --muted:#91a0b1;
+  --accent:#f59e0b;
+  --green:#22c55e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:24px;
+  background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+.container{max-width:1150px;margin:auto}
+.back{color:var(--accent);text-decoration:none;font-size:14px}
+h1{font-size:30px;margin-bottom:8px}
+.subtitle{color:var(--muted);line-height:1.5}
+.toolbar{
+  display:grid;
+  grid-template-columns:2fr 1fr auto;
+  gap:12px;margin:25px 0;
+}
+input,select{
+  width:100%;padding:12px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:7px;color:var(--text);
+  font-size:14px;
+}
+button{
+  padding:12px 18px;background:var(--accent);
+  color:#111827;border:0;border-radius:7px;
+  font-weight:bold;cursor:pointer;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-bottom:20px;
+}
+.stat,.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;padding:18px;
+}
+.stat strong{font-size:24px;color:var(--accent)}
+.stat div{color:var(--muted);font-size:12px;margin-top:5px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{
+  text-align:left;padding:14px 12px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+th{color:var(--muted);background:var(--panel2)}
+td strong{color:var(--accent)}
+tr:hover td{background:#1c2632}
+.detail-btn{
+  padding:8px 12px;background:#344253;
+  color:white;font-size:12px;
+}
+.details{margin-top:18px;display:none}
+.details h2{margin-top:0}
+.detail-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.detail-item{
+  background:var(--panel2);
+  padding:13px;border-radius:7px;
+}
+.detail-item small{color:var(--muted)}
+.detail-item strong{display:block;margin-top:5px}
+.notice{
+  margin-top:20px;padding:14px;
+  border-left:3px solid var(--accent);
+  background:#211b10;color:#e8d4ad;
+  font-size:13px;line-height:1.6;
+}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:700px){
+  body{padding:15px}
+  .toolbar{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="back" href="../index.html">← Back to Dashboard</a>
+
+<h1>Material Database</h1>
+<p class="subtitle">
+Foundry material reference database containing chemical composition
+and mechanical properties.
+</p>
+
+<div class="toolbar">
+  <input id="search" type="text"
+    placeholder="Search material or grade..."
+    oninput="renderMaterials()">
+
+  <select id="category" onchange="renderMaterials()">
+    <option value="all">All Categories</option>
+    <option value="Gray Cast Iron">Gray Cast Iron (FC)</option>
+    <option value="Ductile Cast Iron">Ductile Cast Iron (FCD)</option>
+    <option value="Carbon Steel">Carbon Steel</option>
+    <option value="Alloy Steel">Alloy Steel</option>
+    <option value="Stainless Steel">Stainless Steel</option>
+    <option value="Aluminium Alloy">Aluminium Alloy</option>
+    <option value="Copper Alloy">Copper Alloy</option>
+  </select>
+
+  <button onclick="resetFilters()">Reset</button>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong id="totalMaterials">0</strong>
+    <div>Material Grades</div>
+  </div>
+  <div class="stat">
+    <strong id="totalCategories">0</strong>
+    <div>Material Categories</div>
+  </div>
+  <div class="stat">
+    <strong id="visibleMaterials">0</strong>
+    <div>Displayed Results</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Material</th>
+          <th>Category</th>
+          <th>Density (g/cm³)</th>
+          <th>Tensile (MPa)</th>
+          <th>Yield (MPa)</th>
+          <th>Elongation (%)</th>
+          <th>Hardness</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody id="materialTable"></tbody>
+    </table>
+  </div>
+  <div id="empty" class="empty" style="display:none">
+    No materials found.
+  </div>
+</div>
+
+<div class="panel details" id="details">
+  <h2 id="detailTitle">Material Details</h2>
+  <p class="subtitle" id="detailCategory"></p>
+
+  <h3>Chemical Composition (%)</h3>
+  <div class="detail-grid" id="chemistry"></div>
+
+  <h3>Material Information</h3>
+  <div class="detail-grid" id="information"></div>
+</div>
+
+<div class="notice">
+  <strong>Engineering Note:</strong>
+  Values in this database are indicative reference values, not guaranteed
+  specifications. Actual properties depend on applicable standards,
+  grade requirements, casting or manufacturing process, heat treatment,
+  specimen dimensions and test conditions. Verify values against the
+  relevant material standard and mill or foundry certificate before design.
+</div>
+
+</div>
+
+<script>
+const materials = [
+{
+ name:"FC150",category:"Gray Cast Iron",density:7.2,
+ tensile:150,yield:"—",elongation:"—",hardness:"143–217 HB",
+ chemistry:{C:"2.8–3.5",Si:"1.4–2.5",Mn:"0.4–1.0",P:"≤0.15",S:"≤0.12"},
+ info:{standard:"JIS G 5501",structure:"Gray flake graphite",note:"Tensile grade reference"}
+},
+{
+ name:"FC200",category:"Gray Cast Iron",density:7.2,
+ tensile:200,yield:"—",elongation:"—",hardness:"170–240 HB",
+ chemistry:{C:"2.8–3.5",Si:"1.4–2.5",Mn:"0.4–1.0",P:"≤0.15",S:"≤0.12"},
+ info:{standard:"JIS G 5501",structure:"Gray flake graphite",note:"Tensile grade reference"}
+},
+{
+ name:"FC250",category:"Gray Cast Iron",density:7.2,
+ tensile:250,yield:"—",elongation:"—",hardness:"180–250 HB",
+ chemistry:{C:"2.8–3.5",Si:"1.4–2.5",Mn:"0.4–1.0",P:"≤0.15",S:"≤0.12"},
+ info:{standard:"JIS G 5501",structure:"Gray flake graphite",note:"Tensile grade reference"}
+},
+{
+ name:"FCD400-18",category:"Ductile Cast Iron",density:7.1,
+ tensile:400,yield:250,elongation:18,hardness:"130–180 HB",
+ chemistry:{C:"3.4–3.8",Si:"2.2–2.8",Mn:"≤0.5",Mg:"0.03–0.06",P:"≤0.08",S:"≤0.02"},
+ info:{standard:"JIS G 5502",structure:"Ferritic",note:"Minimum tensile and elongation grade values"}
+},
+{
+ name:"FCD450-10",category:"Ductile Cast Iron",density:7.1,
+ tensile:450,yield:280,elongation:10,hardness:"140–210 HB",
+ chemistry:{C:"3.4–3.8",Si:"2.2–2.8",Mn:"≤0.5",Mg:"0.03–0.06",P:"≤0.08",S:"≤0.02"},
+ info:{standard:"JIS G 5502",structure:"Ferritic-pearlitic",note:"Minimum tensile and elongation grade values"}
+},
+{
+ name:"FCD500-7",category:"Ductile Cast Iron",density:7.1,
+ tensile:500,yield:320,elongation:7,hardness:"150–230 HB",
+ chemistry:{C:"3.4–3.8",Si:"2.2–2.8",Mn:"≤0.5",Mg:"0.03–0.06",P:"≤0.08",S:"≤0.02"},
+ info:{standard:"JIS G 5502",structure:"Pearlitic-ferritic",note:"Minimum tensile and elongation grade values"}
+},
+{
+ name:"AISI 1020",category:"Carbon Steel",density:7.85,
+ tensile:"380–550",yield:"205–350",elongation:"15–25",hardness:"111–156 HB",
+ chemistry:{C:"0.18–0.23",Mn:"0.30–0.60",P:"≤0.04",S:"≤0.05"},
+ info:{standard:"AISI/SAE 1020",structure:"Low-carbon steel",note:"Properties vary with product form and condition"}
+},
+{
+ name:"AISI 1045",category:"Carbon Steel",density:7.85,
+ tensile:"570–700",yield:"310–530",elongation:"12–20",hardness:"170–210 HB",
+ chemistry:{C:"0.43–0.50",Mn:"0.60–0.90",P:"≤0.04",S:"≤0.05"},
+ info:{standard:"AISI/SAE 1045",structure:"Medium-carbon steel",note:"Properties vary with heat treatment"}
+},
+{
+ name:"AISI 4140",category:"Alloy Steel",density:7.85,
+ tensile:"655–1080",yield:"415–930",elongation:"12–25",hardness:"197–311 HB",
+ chemistry:{C:"0.38–0.43",Cr:"0.80–1.10",Mo:"0.15–0.25",Mn:"0.75–1.00",Si:"0.15–0.35"},
+ info:{standard:"AISI/SAE 4140",structure:"Cr-Mo alloy steel",note:"Properties strongly depend on heat treatment"}
+},
+{
+ name:"AISI 304",category:"Stainless Steel",density:8.0,
+ tensile:"515–750",yield:"205–310",elongation:"40",hardness:"≤201 HB",
+ chemistry:{C:"≤0.08",Cr:"18–20",Ni:"8–10.5",Mn:"≤2.0",Si:"≤1.0"},
+ info:{standard:"ASTM A240 / UNS S30400",structure:"Austenitic",note:"Typical annealed product reference"}
+},
+{
+ name:"AISI 316",category:"Stainless Steel",density:8.0,
+ tensile:"515–750",yield:"205–310",elongation:"40",hardness:"≤217 HB",
+ chemistry:{C:"≤0.08",Cr:"16–18",Ni:"10–14",Mo:"2–3",Mn:"≤2.0"},
+ info:{standard:"ASTM A240 / UNS S31600",structure:"Austenitic",note:"Typical annealed product reference"}
+},
+{
+ name:"Aluminium A356-T6",category:"Aluminium Alloy",density:2.68,
+ tensile:"230–290",yield:"165–205",elongation:"3–10",hardness:"70–90 HB",
+ chemistry:{Si:"6.5–7.5",Mg:"0.25–0.45",Fe:"≤0.20",Cu:"≤0.20",Mn:"≤0.10"},
+ info:{standard:"A356 / ASTM B26 reference",structure:"Al-Si-Mg cast alloy",note:"T6 heat-treated casting; properties depend on casting quality"}
+},
+{
+ name:"Brass C36000",category:"Copper Alloy",density:8.5,
+ tensile:"340–500",yield:"125–450",elongation:"10–53",hardness:"65–130 HB",
+ chemistry:{Cu:"60–63",Zn:"Balance",Pb:"2.5–3.7",Fe:"≤0.35"},
+ info:{standard:"UNS C36000",structure:"Free-machining brass",note:"Wrought alloy; not a general casting-grade reference"}
+},
+{
+ name:"Bronze C93200",category:"Copper Alloy",density:8.9,
+ tensile:"200–310",yield:"100–170",elongation:"5–15",hardness:"65–85 HB",
+ chemistry:{Cu:"81–85",Sn:"6.3–7.5",Pb:"6–8",Zn:"2–4"},
+ info:{standard:"UNS C93200",structure:"Lead-tin bearing bronze",note:"Typical bearing bronze reference"}
+}
+];
+
+function renderMaterials(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const category=document.getElementById("category").value;
+
+ const filtered=materials.filter(m=>
+  (m.name.toLowerCase().includes(search) ||
+   m.category.toLowerCase().includes(search)) &&
+  (category==="all" || m.category===category)
+ );
+
+ document.getElementById("materialTable").innerHTML=filtered.map(m=>`
+  <tr>
+   <td><strong>${m.name}</strong></td>
+   <td>${m.category}</td>
+   <td>${m.density}</td>
+   <td>${m.tensile}</td>
+   <td>${m.yield}</td>
+   <td>${m.elongation}</td>
+   <td>${m.hardness}</td>
+   <td><button class="detail-btn" onclick="showDetails('${m.name}')">View</button></td>
+  </tr>
+ `).join("");
+
+ document.getElementById("empty").style.display=
+  filtered.length?"none":"block";
+
+ document.getElementById("visibleMaterials").textContent=filtered.length;
+ document.getElementById("totalMaterials").textContent=materials.length;
+ document.getElementById("totalCategories").textContent=
+  new Set(materials.map(m=>m.category)).size;
+}
+
+function showDetails(name){
+ const m=materials.find(x=>x.name===name);
+ if(!m)return;
+
+ document.getElementById("details").style.display="block";
+ document.getElementById("detailTitle").textContent=m.name;
+ document.getElementById("detailCategory").textContent=m.category;
+
+ document.getElementById("chemistry").innerHTML=
+  Object.entries(m.chemistry).map(([k,v])=>`
+   <div class="detail-item">
+    <small>${k}</small><strong>${v}%</strong>
+   </div>
+  `).join("");
+
+ const info={
+  Standard:m.info.standard,
+  Microstructure:m.info.structure,
+  Notes:m.info.note,
+  Density:m.density+" g/cm³",
+  Tensile:m.tensile+" MPa",
+  Yield:m.yield+" MPa",
+  Elongation:m.elongation+"%",
+  Hardness:m.hardness
+ };
+
+ document.getElementById("information").innerHTML=
+  Object.entries(info).map(([k,v])=>`
+   <div class="detail-item">
+    <small>${k}</small><strong>${v}</strong>
+   </div>
+  `).join("");
+
+ document.getElementById("details").scrollIntoView({
+  behavior:"smooth",block:"start"
+ });
+}
+
+function resetFilters(){
+ document.getElementById("search").value="";
+ document.getElementById("category").value="all";
+ renderMaterials();
+ document.getElementById("details").style.display="none";
+}
+
+renderMaterials();
+</script>
+</body>
+</html>
