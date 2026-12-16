@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101214"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <title>Alloy Addition Calculator | Foundry Toolbox</title><link rel="stylesheet" href="../style.css">
 <style>
 .calc{max-width:1120px;margin:42px auto;padding:28px;background:var(--panel);border:1px solid var(--border)}
@@ -128,4 +129,5 @@ document.getElementById('reset').addEventListener('click',()=>{
  ['startWeight','additionTotal','finalWeight'].forEach(id=>document.getElementById(id).textContent='—');
  document.getElementById('detailResults').innerHTML='<p>Masukkan data spektrometer dan klik Hitung.</p>';document.getElementById('status').textContent='';
 });
-</script></body></html>
+</script><script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("../sw.js").catch(err => console.warn("Service worker registration failed:", err))); }</script>
+</body></html>
