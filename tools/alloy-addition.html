@@ -61,7 +61,7 @@ button.secondary{background:#30363b;color:#fff}
 <div class="result-table" id="detailResults"><p>Masukkan data spektrometer dan klik Hitung.</p></div>
 <p class="status" id="status"></p>
 </section>
-<p class="note">Rumus estimasi: kebutuhan alloy (g) = berat cairan (g) × (target − aktual) / [kadar unsur alloy × (1 − loss)]. Perhitungan mengasumsikan penambahan relatif kecil terhadap berat bath dan satu material utama untuk setiap unsur. Hasil adalah estimasi awal; lakukan penambahan bertahap, aduk/homogenkan, lalu verifikasi ulang dengan spektrometer. Jangan gunakan angka contoh sebagai rekomendasi komposisi produksi. Pastikan target mengikuti spesifikasi grade dan prosedur foundry.</p>
+<p class="note">Perhitungan memperhitungkan kenaikan berat bath akibat total alloy yang ditambahkan dan menganggap setiap material terutama menyumbang unsur yang dipilih. Loss mengurangi recovery unsur, bukan mengurangi berat fisik alloy yang dituang. Jika suatu alloy menyumbang beberapa unsur secara signifikan (misalnya FeSi juga menambah Fe), kontribusi silang belum dimodelkan. Hasil adalah estimasi awal; lakukan penambahan bertahap, aduk/homogenkan, lalu verifikasi ulang dengan spektrometer. Jangan gunakan angka contoh sebagai rekomendasi komposisi produksi. Pastikan target mengikuti spesifikasi grade dan prosedur foundry.</p>
 </main>
 <script>
 const fmt=n=>n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -77,32 +77,47 @@ function calculate(){
  const weight=Number(document.getElementById('meltWeight').value);
  const status=document.getElementById('status');
  if(!Number.isFinite(weight)||weight<=0){alert('Masukkan total berat cairan lebih dari 0 kg.');return;}
- let total=0,validCount=0,details=[],errors=[];
+ const data=[],errors=[];
  rows.querySelectorAll('.chem-row').forEach((tr,index)=>{
   const name=tr.querySelector('.element').value.trim()||('Unsur '+(index+1));
   const material=tr.querySelector('.material').value.trim()||'Material';
   const fields=['actual','target','grade','loss'].map(cls=>tr.querySelector('.'+cls).value);
-  const cell=tr.querySelector('.need');
-  if(fields.every(v=>v==='')){cell.textContent='—';return;}
-  if(fields.some(v=>v==='')){errors.push(name+': lengkapi aktual, target, kadar, dan loss.');cell.textContent='Data belum lengkap';return;}
+  if(fields.every(v=>v==='')){tr.querySelector('.need').textContent='—';return;}
+  if(fields.some(v=>v==='')){errors.push(name+': lengkapi aktual, target, kadar, dan loss.');tr.querySelector('.need').textContent='Data belum lengkap';return;}
   const [actual,target,grade,loss]=fields.map(Number);
-  if([actual,target,grade,loss].some(v=>!Number.isFinite(v)||v<0)||grade<=0||grade>100||loss>=100){errors.push(name+': nilai di luar batas.');cell.textContent='Periksa data';return;}
-  validCount++;
-  const delta=target-actual;
-  if(delta<=0){cell.textContent=delta===0?'0 g':'Tidak perlu tambah';details.push({name,material,actual,target,amount:0,note:delta<0?'Aktual di atas target':'Sudah sesuai'});return;}
-  const recovery=(1-loss/100)*(grade/100);
-  if(recovery<=0){errors.push(name+': recovery tidak valid.');cell.textContent='Periksa loss';return;}
-  const amount=weight*1000*(delta/100)/recovery;
-  if(!Number.isFinite(amount)){errors.push(name+': hasil tidak valid.');cell.textContent='Periksa data';return;}
-  total+=amount;cell.textContent=fmt(amount)+' g';
-  details.push({name,material,actual,target,amount,note:'Tambah '+fmt(amount)+' g'});
+  if([actual,target,grade,loss].some(v=>!Number.isFinite(v)||v<0)||actual>100||target>100||grade<=0||grade>100||loss>=100){
+   errors.push(name+': nilai di luar batas.');tr.querySelector('.need').textContent='Periksa data';return;
+  }
+  data.push({tr,name,material,actual,target,grade,loss});
  });
- if(validCount===0){alert('Isi minimal satu baris data komposisi secara lengkap.');return;}
+ if(!data.length){alert('Isi minimal satu baris data komposisi secara lengkap.');return;}
+ if(errors.length){status.textContent='Perbaiki data berikut: '+errors.join(' ');return;}
+ const additions=data.filter(d=>d.target>d.actual);
+ const sumTargetOverRecovery=additions.reduce((s,d)=>s+(d.target/100)/((d.grade/100)*(1-d.loss/100)),0);
+ const sumDeltaOverRecovery=additions.reduce((s,d)=>s+((d.target-d.actual)/100)/((d.grade/100)*(1-d.loss/100)),0);
+ const denominator=1-sumTargetOverRecovery;
+ if(additions.length&&denominator<=0){status.textContent='Data tidak menghasilkan solusi yang realistis. Periksa kadar alloy, target, dan loss.';return;}
+ const totalAdditionKg=additions.length?weight*sumDeltaOverRecovery/denominator:0;
+ if(!Number.isFinite(totalAdditionKg)||totalAdditionKg<0){status.textContent='Hasil tidak valid. Periksa kembali input.';return;}
+ const details=[];
+ let invalid=false;
+ data.forEach(d=>{
+  const q=(d.grade/100)*(1-d.loss/100);
+  const amountKg=d.target>d.actual
+   ? weight*((d.target-d.actual)/100)/q + (d.target/100)/q*totalAdditionKg
+   : 0;
+  if(!Number.isFinite(amountKg)||amountKg< -1e-8){invalid=true;d.tr.querySelector('.need').textContent='Tidak dapat dihitung';return;}
+  const amount=Math.max(0,amountKg)*1000;
+  d.tr.querySelector('.need').textContent=fmt(amount)+' g';
+  const finalPct=(d.actual/100*weight+q*amountKg)/(weight+totalAdditionKg)*100;
+  details.push({name:d.name,material:d.material,actual:d.actual,target:d.target,amount,finalPct,note:d.target>d.actual?'Tambah '+fmt(amount)+' g':(d.target<d.actual?'Tidak ditambah; cek efek pengenceran':'Sudah sesuai')});
+ });
+ if(invalid){status.textContent='Ada kebutuhan material negatif atau tidak realistis. Periksa target dan komposisi.';return;}
  document.getElementById('startWeight').textContent=fmt(weight)+' kg';
- document.getElementById('additionTotal').textContent=fmt(total/1000)+' kg';
- document.getElementById('finalWeight').textContent=fmt(weight+total/1000)+' kg';
- document.getElementById('detailResults').innerHTML='<table><thead><tr><th>UNSUR</th><th>MATERIAL</th><th>AKTUAL → TARGET</th><th>KEBUTUHAN</th><th>STATUS</th></tr></thead><tbody>'+details.map(d=>'<tr><td>'+safe(d.name)+'</td><td>'+safe(d.material)+'</td><td>'+fmt(d.actual)+'% → '+fmt(d.target)+'%</td><td>'+fmt(d.amount)+' g</td><td>'+d.note+'</td></tr>').join('')+'</tbody></table>';
- status.textContent=errors.length?'Perlu diperiksa: '+errors.join(' '):'Perhitungan selesai. Verifikasi hasil dengan analisa spektrometer setelah penambahan.';
+ document.getElementById('additionTotal').textContent=fmt(totalAdditionKg)+' kg';
+ document.getElementById('finalWeight').textContent=fmt(weight+totalAdditionKg)+' kg';
+ document.getElementById('detailResults').innerHTML='<table><thead><tr><th>UNSUR</th><th>MATERIAL</th><th>AKTUAL → TARGET</th><th>KEBUTUHAN</th><th>ESTIMASI AKHIR</th><th>STATUS</th></tr></thead><tbody>'+details.map(d=>'<tr><td>'+safe(d.name)+'</td><td>'+safe(d.material)+'</td><td>'+fmt(d.actual)+'% → '+fmt(d.target)+'%</td><td>'+fmt(d.amount)+' g</td><td>'+fmt(d.finalPct)+'%</td><td>'+d.note+'</td></tr>').join('')+'</tbody></table>';
+ status.textContent='Estimasi memperhitungkan pengenceran dari total penambahan alloy. Asumsi: setiap material terutama menyumbang unsur yang dipilih; kontribusi unsur lain dalam alloy harus diperhitungkan terpisah. Verifikasi dengan spektrometer setelah penambahan.';
 }
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 document.getElementById('calculate').addEventListener('click',calculate);
