@@ -1,17 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Foundry Toolbox | Engineering Center</title><link rel="stylesheet" href="style.css"></head>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundry Toolbox | Engineering Center</title><link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header class="header"><div class="logo">FOUNDRY<span> TOOLBOX</span></div><nav><a href="index.html">Home</a><a href="#tools">Categories</a><a href="#about">About</a></nav></header>
-<main class="hero"><div class="hero-content"><p class="eyebrow">ENGINEERING WORKSPACE / 001</p><h1>PRECISION<br><span>IN EVERY CAST.</span></h1><p class="description">An engineering workspace for foundry, metallurgy, material calculations and industrial manufacturing.by Gelar</p><a href="#tools" class="main-button">EXPLORE CATEGORIES →</a></div></main>
-<section id="tools" class="tools-section"><p class="eyebrow">ENGINEERING MODULES / 002</p><h2>SELECT YOUR CATEGORY</h2><div class="tools-grid">
-<div class="tool-card"><span>01 / FOUNDRY</span><h3>Casting Calculator</h3><p>Casting weight, molten metal requirements and foundry calculations.</p><a href="tools/casting.html">OPEN MODULE →</a></div>
-<div class="tool-card"><span>02 / DIMENSION</span><h3>Dimensional Calculator</h3><p>Calculate pipe, plate, round bar, dimensions and material weight.</p><a href="tools/dimensional.html">OPEN MODULE →</a></div>
-<div class="tool-card"><span>03 / METALLURGY</span><h3>Heat Treatment</h3><p>Heat treatment processes, temperature and material parameters.</p><a href="tools/heat-treatment.html">OPEN MODULE →</a></div>
-<div class="tool-card"><span>04 / MATERIAL</span><h3>Material Database</h3><p>Engineering material properties, chemical composition and mechanical data.</p><a href="tools/material-database.html">OPEN MODULE →</a></div>
-<div class="tool-card"><span>05 / CASTING PROCESS</span><h3>Shrinkage Calculator</h3><p>Calculate casting shrinkage, pattern dimensions and allowances.</p><a href="tools/shrinkage.html">OPEN MODULE →</a></div>
-<div class="tool-card"><span>06 / SAND PREPARATION</span><h3>Sand Weight Calculator</h3><p>Estimate used and new sand weight from mixer discharge time and cycle count.</p><a href="tools/sand-weight.html">OPEN MODULE →</a></div>
-<div class="tool-card"><span>07 / SAND BINDER CONTROL</span><h3>Resin &amp; Catalyst Calculator</h3><p>Calculate resin percentage against sand and catalyst percentage against resin for one mold.</p><a href="tools/resin-catalyst.html">OPEN MODULE →</a></div>
-<div class="tool-card"><span>08 / PRODUCTION</span><h3>Cycle Time Calculator</h3><p>Calculate cycle time and estimated shift capacity across seven production processes.</p><a href="tools/cycle-time.html">OPEN MODULE →</a></div>
-</div></section>
-<footer id="about"><div>FOUNDRY TOOLBOX by Gelar W © 2026</div><div>BUILT FOR ENGINEERING PRECISION</div></footer><script src="script.js"></script></body></html>
+<header class="header">
+  <a class="logo" href="index.html">FOUNDRY<span> TOOLBOX</span></a>
+  <div class="header-caption">ENGINEERING WORKSPACE</div>
+</header>
+<main class="workspace">
+  <div class="workspace-heading">
+    <div><p class="eyebrow">FOUNDRY ENGINEERING / 001</p><h1>WORKSPACE</h1></div>
+    <p class="workspace-subtitle">Tools and technical references for foundry production.</p>
+  </div>
+  <div class="main-tabs" role="tablist" aria-label="Main categories">
+    <button class="main-tab active" id="calculatorTab" type="button" role="tab" aria-selected="true" aria-controls="calculatorPanel"> <span class="tab-icon">▦</span> CALCULATOR <span class="tab-count">06</span></button>
+    <button class="main-tab" id="referenceTab" type="button" role="tab" aria-selected="false" aria-controls="referencePanel"><span class="tab-icon">▤</span> REFERENCE <span class="tab-count">02</span></button>
+  </div>
+  <section class="tab-panel active" id="calculatorPanel" role="tabpanel" aria-labelledby="calculatorTab">
+    <div class="section-heading"><div><p class="eyebrow">PRODUCTION TOOLS</p><h2>CALCULATORS</h2></div><span class="section-note">6 MODULES</span></div>
+    <div class="tools-grid compact-grid">
+      <article class="tool-card compact-card"><span>01 / FOUNDRY</span><h3>Casting Calculator</h3><p>Casting weight and molten metal requirements.</p><a href="tools/casting.html">OPEN MODULE <b>→</b></a></article>
+      <article class="tool-card compact-card"><span>02 / DIMENSION</span><h3>Dimensional Calculator</h3><p>Pipe, plate, round bar, square bar and material weight.</p><a href="tools/dimensional.html">OPEN MODULE <b>→</b></a></article>
+      <article class="tool-card compact-card"><span>03 / CASTING PROCESS</span><h3>Shrinkage Calculator</h3><p>Pattern dimensions and shrinkage allowance.</p><a href="tools/shrinkage.html">OPEN MODULE <b>→</b></a></article>
+      <article class="tool-card compact-card"><span>04 / SAND PREPARATION</span><h3>Sand Weight Calculator</h3><p>Sand weight based on mixer discharge time.</p><a href="tools/sand-weight.html">OPEN MODULE <b>→</b></a></article>
+      <article class="tool-card compact-card"><span>05 / SAND BINDER</span><h3>Resin &amp; Catalyst</h3><p>Resin and catalyst ratio for one mold.</p><a href="tools/resin-catalyst.html">OPEN MODULE <b>→</b></a></article>
+      <article class="tool-card compact-card"><span>06 / PRODUCTION</span><h3>Cycle Time Calculator</h3><p>Cycle time and capacity across seven processes.</p><a href="tools/cycle-time.html">OPEN MODULE <b>→</b></a></article>
+    </div>
+  </section>
+  <section class="tab-panel" id="referencePanel" role="tabpanel" aria-labelledby="referenceTab" hidden>
+    <div class="section-heading"><div><p class="eyebrow">TECHNICAL INFORMATION</p><h2>REFERENCE</h2></div><span class="section-note">2 MODULES</span></div>
+    <div class="tools-grid compact-grid reference-grid">
+      <article class="tool-card compact-card"><span>01 / METALLURGY</span><h3>Heat Treatment</h3><p>Heat treatment processes, temperature and material parameters.</p><a href="tools/heat-treatment.html">OPEN MODULE <b>→</b></a></article>
+      <article class="tool-card compact-card"><span>02 / MATERIAL</span><h3>Material Database</h3><p>Material properties, chemical composition and mechanical data.</p><a href="tools/material-database.html">OPEN MODULE <b>→</b></a></article>
+    </div>
+  </section>
+</main>
+<footer><div>FOUNDRY TOOLBOX by Gelar W © 2026</div><div>BUILT FOR ENGINEERING PRECISION</div></footer>
+<script>
+const tabs=[{button:document.getElementById('calculatorTab'),panel:document.getElementById('calculatorPanel')},{button:document.getElementById('referenceTab'),panel:document.getElementById('referencePanel')}];
+tabs.forEach(tab=>tab.button.addEventListener('click',()=>{
+ tabs.forEach(item=>{
+  const active=item===tab;
+  item.button.classList.toggle('active',active);
+  item.button.setAttribute('aria-selected',String(active));
+  item.panel.hidden=!active;
+  item.panel.classList.toggle('active',active);
+ });
+}));
+</script>
+</body></html>
