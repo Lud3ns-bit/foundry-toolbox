@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cycle Time Calculator | Foundry Toolbox</title><link rel="stylesheet" href="../style.css">
+<style>
+.calculator{max-width:1050px;margin:45px auto;padding:30px;background:var(--panel);border:1px solid var(--border)}
+.calculator h1{font-family:'Barlow Condensed';font-size:42px;margin:8px 0}
+.calculator p{color:var(--muted);font-size:13px;line-height:1.7}
+.back{display:inline-block;color:var(--orange);text-decoration:none;font-size:12px;margin-bottom:20px}
+.shift{margin:18px 0 24px;padding:15px 18px;background:#101214;border-left:4px solid var(--orange);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.shift strong{color:var(--orange)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.field label{display:block;color:var(--orange);font-size:12px;margin-bottom:8px}
+.field input{width:100%;padding:13px;background:#101214;border:1px solid var(--border);color:white}
+.table-wrap{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--border);text-align:left;font-size:13px}
+th{color:var(--orange);font-size:11px;letter-spacing:.5px}
+td input{width:125px;padding:10px;background:#101214;border:1px solid var(--border);color:white}
+.output{color:#fff;font-weight:700;white-space:nowrap}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.stat{background:#101214;padding:18px;border:1px solid var(--border)}
+.stat span{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.stat strong{font-family:'Barlow Condensed';font-size:27px;color:var(--orange)}
+.actions{display:flex;gap:12px;margin-top:20px}
+button{flex:1;padding:14px;background:var(--orange);border:0;font-weight:800;cursor:pointer}
+button.secondary{background:#30363b;color:#fff}
+.note{margin-top:18px;font-size:12px!important}
+@media(max-width:650px){.calculator{margin:18px 10px;padding:18px}.meta,.summary{grid-template-columns:1fr}.actions{flex-direction:column}}
+</style></head>
+<body>
+<header class="header"><div class="logo">FOUNDRY<span> TOOLBOX</span></div><nav><a href="../index.html">Home</a><a href="../index.html#tools">Tools</a></nav></header>
+<main class="calculator">
+<a class="back" href="../index.html">← BACK TO DASHBOARD</a>
+<p class="eyebrow">MODULE 08 / PRODUCTION</p><h1>CYCLE TIME PRODUCTION CALCULATOR</h1>
+<p>Hitung waktu proses dan estimasi kapasitas produksi setiap proses dalam satu shift.</p>
+<div class="shift"><span>STANDARD SHIFT</span><strong>8 JAM = 480 MENIT</strong></div>
+<div class="meta">
+<div class="field"><label for="product">NAMA PRODUK</label><input id="product" type="text" placeholder="Contoh: Housing Pump"></div>
+<div class="field"><label for="part">NAMA / NOMOR PART</label><input id="part" type="text" placeholder="Contoh: HP-001"></div>
+</div>
+<p>Masukkan kapasitas aktual per shift untuk proses berbasis output. Khusus Shake Out, masukkan waktu rata-rata per mold.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>PROSES</th><th>INPUT</th><th>HASIL CYCLE TIME</th><th>ESTIMASI / SHIFT</th></tr></thead>
+<tbody>
+<tr><td><b>1. Molding</b></td><td><input id="molding" type="number" min="0" step="any" placeholder="Mold / shift" aria-label="Molding mold per shift"></td><td class="output" id="moldingCt">—</td><td class="output" id="moldingCap">—</td></tr>
+<tr><td><b>2. Melting</b></td><td><input id="melting" type="number" min="0" step="any" placeholder="Heat / shift" aria-label="Melting heat per shift"></td><td class="output" id="meltingCt">—</td><td class="output" id="meltingCap">—</td></tr>
+<tr><td><b>3. Shake Out</b></td><td><input id="shakeout" type="number" min="0" step="any" placeholder="Menit / mold" aria-label="Shake out menit per mold"></td><td class="output" id="shakeoutCt">—</td><td class="output" id="shakeoutCap">—</td></tr>
+<tr><td><b>4. Fettling</b></td><td><input id="fettling" type="number" min="0" step="any" placeholder="Pcs / shift" aria-label="Fettling pcs per shift"></td><td class="output" id="fettlingCt">—</td><td class="output" id="fettlingCap">—</td></tr>
+<tr><td><b>5. Grinding</b></td><td><input id="grinding" type="number" min="0" step="any" placeholder="Pcs / shift" aria-label="Grinding pcs per shift"></td><td class="output" id="grindingCt">—</td><td class="output" id="grindingCap">—</td></tr>
+<tr><td><b>6. Finishing</b></td><td><input id="finishing" type="number" min="0" step="any" placeholder="Pcs / shift" aria-label="Finishing pcs per shift"></td><td class="output" id="finishingCt">—</td><td class="output" id="finishingCap">—</td></tr>
+<tr><td><b>7. Machining</b></td><td><input id="machining" type="number" min="0" step="any" placeholder="Pcs / shift" aria-label="Machining pcs per shift"></td><td class="output" id="machiningCt">—</td><td class="output" id="machiningCap">—</td></tr>
+</tbody></table></div>
+<div class="summary">
+<div class="stat"><span>PRODUK</span><strong id="productOut">—</strong></div>
+<div class="stat"><span>PART</span><strong id="partOut">—</strong></div>
+<div class="stat"><span>BOTTLENECK CYCLE TIME TERBESAR</span><strong id="bottleneck">—</strong></div>
+<div class="stat"><span>ESTIMASI KAPASITAS TERENDAH</span><strong id="lowestCap">—</strong></div>
+</div>
+<div class="actions"><button type="button" id="calculate">HITUNG CYCLE TIME</button><button type="button" class="secondary" id="reset">RESET</button></div>
+<p class="note">Rumus: cycle time = 480 menit ÷ output per shift. Untuk Shake Out: kapasitas per shift = 480 menit ÷ menit per mold. Hasil adalah estimasi kapasitas tiap proses secara terpisah, bukan penjumlahan waktu total lintasan. Masukkan data berdasarkan kondisi produksi aktual.</p>
+</main>
+<script>
+const SHIFT_MINUTES=480;
+const configs=[
+{id:'molding',unit:'mold',mode:'rate'},
+{id:'melting',unit:'heat',mode:'rate'},
+{id:'shakeout',unit:'mold',mode:'time'},
+{id:'fettling',unit:'pcs',mode:'rate'},
+{id:'grinding',unit:'pcs',mode:'rate'},
+{id:'finishing',unit:'pcs',mode:'rate'},
+{id:'machining',unit:'pcs',mode:'rate'}
+];
+const numberFormat=n=>n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calculate(){
+ const results=[];
+ configs.forEach(c=>{
+  const raw=document.getElementById(c.id).value;
+  const value=raw===''?NaN:Number(raw);
+  const valid=Number.isFinite(value)&&value>0;
+  const ctId=c.id+'Ct',capId=c.id+'Cap';
+  if(!valid){
+   document.getElementById(ctId).textContent='—';
+   document.getElementById(capId).textContent='—';
+   return;
+  }
+  const ct=c.mode==='rate'?SHIFT_MINUTES/value:value;
+  const cap=c.mode==='rate'?value:SHIFT_MINUTES/value;
+  document.getElementById(ctId).textContent=numberFormat(ct)+' menit / '+(c.mode==='rate'?c.unit:'mold');
+  document.getElementById(capId).textContent=numberFormat(cap)+' '+c.unit+' / shift';
+  results.push({name:c.id,ct,cap,unit:c.unit});
+ });
+ const product=document.getElementById('product').value.trim()||'—';
+ const part=document.getElementById('part').value.trim()||'—';
+ document.getElementById('productOut').textContent=product;
+ document.getElementById('partOut').textContent=part;
+ if(results.length){
+  const slowest=results.reduce((a,b)=>a.ct>b.ct?a:b);
+  const lowest=results.reduce((a,b)=>a.cap<b.cap?a:b);
+  document.getElementById('bottleneck').textContent=slowest.name.toUpperCase()+' / '+numberFormat(slowest.ct)+' menit';
+  document.getElementById('lowestCap').textContent=numberFormat(lowest.cap)+' '+lowest.unit+'/shift ('+lowest.name.toUpperCase()+')';
+ }else{
+  document.getElementById('bottleneck').textContent='—';
+  document.getElementById('lowestCap').textContent='—';
+ }
+}
+document.getElementById('calculate').addEventListener('click',calculate);
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calculate));
+document.getElementById('reset').addEventListener('click',()=>{
+ document.querySelectorAll('input').forEach(el=>el.value='');
+ calculate();
+});
+calculate();
+</script></body></html>
