@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Foundry Toolbox | Engineering Center</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#101214"><meta name="description" content="Foundry Toolbox - engineering calculators and technical references."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg" type="image/svg+xml"><title>Foundry Toolbox | Engineering Center</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="header"><a class="logo" href="index.html">FOUNDRY<span> TOOLBOX</span></a><div class="header-caption">ENGINEERING WORKSPACE</div></header>
+<header class="header"><a class="logo" href="index.html">FOUNDRY<span> TOOLBOX</span></a><div class="header-actions"><div class="header-caption">ENGINEERING WORKSPACE</div><button class="install-app" id="installApp" type="button" hidden>INSTALL APP</button></div></header>
 <main class="workspace">
 <div class="workspace-heading"><div><p class="eyebrow">FOUNDRY ENGINEERING / 001</p><h1>WORKSPACE</h1></div><p class="workspace-subtitle">Tools and technical references for foundry production.</p></div>
 <div class="main-tabs" role="tablist" aria-label="Main categories">
@@ -31,4 +31,12 @@
 <script>
 const tabs=[{button:document.getElementById('calculatorTab'),panel:document.getElementById('calculatorPanel')},{button:document.getElementById('referenceTab'),panel:document.getElementById('referencePanel')}];
 tabs.forEach(tab=>tab.button.addEventListener('click',()=>tabs.forEach(item=>{const active=item===tab;item.button.classList.toggle('active',active);item.button.setAttribute('aria-selected',String(active));item.panel.hidden=!active;item.panel.classList.toggle('active',active);})));
+</script>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker registration failed:", err))); }
+let deferredInstallPrompt;
+const installButton=document.getElementById("installApp");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false;});
+installButton.addEventListener("click",async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installButton.hidden=true;});
+window.addEventListener("appinstalled",()=>{installButton.hidden=true;deferredInstallPrompt=null;});
 </script></body></html>
