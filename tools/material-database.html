@@ -101,9 +101,9 @@ tr:hover td{background:#1c2632}
 <body>
 <div class="container">
 
-<a class="back" href="../index.html">← Back to Dashboard</a>
+<a class="back" href="../index.html">← Kembali ke Dashboard</a>
 
-<h1>Material Database</h1>
+<h1>Database Material</h1>
 <p class="subtitle">
 Foundry material reference database containing chemical composition
 and mechanical properties.
@@ -111,35 +111,36 @@ and mechanical properties.
 
 <div class="toolbar">
   <input id="search" type="text"
-    placeholder="Search material or grade..."
+    placeholder="Cari nama material atau grade..."
     oninput="renderMaterials()">
 
   <select id="category" onchange="renderMaterials()">
-    <option value="all">All Categories</option>
+    <option value="all">Semua Kategori</option>
     <option value="Gray Cast Iron">Gray Cast Iron (FC)</option>
     <option value="Ductile Cast Iron">Ductile Cast Iron (FCD)</option>
     <option value="Carbon Steel">Carbon Steel</option>
     <option value="Alloy Steel">Alloy Steel</option>
+    <option value="High Manganese Steel">High Manganese Steel</option>
     <option value="Stainless Steel">Stainless Steel</option>
     <option value="Aluminium Alloy">Aluminium Alloy</option>
     <option value="Copper Alloy">Copper Alloy</option>
   </select>
 
-  <button onclick="resetFilters()">Reset</button>
+  <button onclick="resetFilters()">Reset Filter</button>
 </div>
 
 <div class="stats">
   <div class="stat">
     <strong id="totalMaterials">0</strong>
-    <div>Material Grades</div>
+    <div>Grade Material</div>
   </div>
   <div class="stat">
     <strong id="totalCategories">0</strong>
-    <div>Material Categories</div>
+    <div>Kategori Material</div>
   </div>
   <div class="stat">
     <strong id="visibleMaterials">0</strong>
-    <div>Displayed Results</div>
+    <div>Hasil Ditampilkan</div>
   </div>
 </div>
 
@@ -149,20 +150,20 @@ and mechanical properties.
       <thead>
         <tr>
           <th>Material</th>
-          <th>Category</th>
-          <th>Density (g/cm³)</th>
-          <th>Tensile (MPa)</th>
-          <th>Yield (MPa)</th>
-          <th>Elongation (%)</th>
-          <th>Hardness</th>
-          <th>Details</th>
+          <th>Kategori</th>
+          <th>Densitas (g/cm³)</th>
+          <th>Tarik (MPa)</th>
+          <th>Luluh (MPa)</th>
+          <th>Elongasi (%)</th>
+          <th>Kekerasan</th>
+          <th>Detail</th>
         </tr>
       </thead>
       <tbody id="materialTable"></tbody>
     </table>
   </div>
   <div id="empty" class="empty" style="display:none">
-    No materials found.
+    Material tidak ditemukan.
   </div>
 </div>
 
@@ -170,10 +171,10 @@ and mechanical properties.
   <h2 id="detailTitle">Material Details</h2>
   <p class="subtitle" id="detailCategory"></p>
 
-  <h3>Chemical Composition (%)</h3>
+  <h3>Komposisi Kimia (%)</h3>
   <div class="detail-grid" id="chemistry"></div>
 
-  <h3>Material Information</h3>
+  <h3>Informasi Material & Heat Treatment</h3>
   <div class="detail-grid" id="information"></div>
 </div>
 
