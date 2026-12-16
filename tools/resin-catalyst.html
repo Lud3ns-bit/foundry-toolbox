@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101214"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <title>Resin &amp; Catalyst Calculator | Foundry Toolbox</title><link rel="stylesheet" href="../style.css">
 <style>
 .calculator{max-width:850px;margin:50px auto;padding:30px;background:var(--panel);border:1px solid var(--border)}
@@ -47,4 +48,5 @@ function calculate(){
  document.getElementById('totalOut').textContent=fmt(total)+' g ('+fmt(total/1000)+' kg)';
 }
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{if(document.getElementById('sand').value&&document.getElementById('resin').value&&document.getElementById('catalyst').value)calculate();}));
-</script></body></html>
+</script><script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("../sw.js").catch(err => console.warn("Service worker registration failed:", err))); }</script>
+</body></html>
