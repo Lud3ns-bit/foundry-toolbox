@@ -163,25 +163,25 @@
     <div class="ht-card active" onclick="showProcess('hardening',this)">
         <span>01 / HARDENING</span>
         <h3>Hardening</h3>
-        <p>Increase material hardness and wear resistance.</p>
+        <p>Meningkatkan kekerasan dan ketahanan aus material.</p>
     </div>
 
     <div class="ht-card" onclick="showProcess('tempering',this)">
         <span>02 / TEMPERING</span>
         <h3>Tempering</h3>
-        <p>Adjust hardness, strength and toughness.</p>
+        <p>Mengatur kekerasan, kekuatan, dan ketangguhan.</p>
     </div>
 
     <div class="ht-card" onclick="showProcess('annealing',this)">
         <span>03 / ANNEALING</span>
         <h3>Annealing</h3>
-        <p>Reduce hardness and improve machinability.</p>
+        <p>Menurunkan kekerasan dan meningkatkan kemampuan pemesinan.</p>
     </div>
 
     <div class="ht-card" onclick="showProcess('normalizing',this)">
         <span>04 / NORMALIZING</span>
         <h3>Normalizing</h3>
-        <p>Refine microstructure and improve uniformity.</p>
+        <p>Memperhalus struktur mikro dan meningkatkan keseragaman.</p>
     </div>
 
     <div class="ht-card" onclick="showProcess('quenching',this)">
@@ -234,7 +234,7 @@ const processes = {
 
 hardening: {
     title: "HARDENING",
-    description: "Hardening increases hardness and wear resistance. For suitable steels, the process commonly involves austenitizing followed by controlled rapid cooling.",
+    description: "Hardening adalah proses pengerasan baja melalui pemanasan ke daerah austenit, penahanan, lalu pendinginan cepat (Quenching) untuk meningkatkan kekerasan dan ketahanan aus.",
     list: [
         "Identify the exact material grade.",
         "Determine the appropriate austenitizing temperature.",
@@ -246,7 +246,7 @@ hardening: {
 
 tempering: {
     title: "TEMPERING",
-    description: "Tempering is performed after hardening to reduce brittleness and obtain a suitable balance of hardness, strength and toughness.",
+    description: "Tempering dilakukan setelah Hardening untuk mengurangi kerapuhan serta mengatur keseimbangan kekerasan, kekuatan, dan ketangguhan.",
     list: [
         "Confirm the initial hardened condition.",
         "Select tempering temperature based on required properties.",
@@ -258,7 +258,7 @@ tempering: {
 
 annealing: {
     title: "ANNEALING",
-    description: "Annealing is used to soften suitable materials, improve machinability and reduce residual stresses.",
+    description: "Annealing digunakan untuk melunakkan material, memperbaiki kemampuan pemesinan, dan mengurangi tegangan sisa.",
     list: [
         "Identify material composition.",
         "Select the appropriate annealing method.",
@@ -270,7 +270,7 @@ annealing: {
 
 normalizing: {
     title: "NORMALIZING",
-    description: "Normalizing generally involves heating steel into its specified transformation range followed by cooling in still air.",
+    description: "Normalizing memperhalus dan menyeragamkan struktur mikro baja melalui pemanasan ke daerah transformasi, kemudian pendinginan di udara.",
     list: [
         "Confirm material grade.",
         "Heat to the specified normalizing temperature.",
@@ -282,7 +282,7 @@ normalizing: {
 
 quenching: {
     title: "QUENCHING MEDIA",
-    description: "Quenching media control the cooling rate during heat treatment. Selection affects hardness, distortion and cracking risk.",
+    description: "Media Quenching menentukan laju pendinginan setelah pemanasan. Pemilihan media memengaruhi kekerasan, distorsi, tegangan sisa, dan risiko retak.",
     list: [
         "Water: generally high cooling severity.",
         "Oil: generally lower cooling severity than water.",
@@ -294,7 +294,7 @@ quenching: {
 
 materials: {
     title: "MATERIAL REFERENCE",
-    description: "Heat treatment response varies according to chemical composition, hardenability and material condition.",
+    description: "Respons perlakuan panas berbeda menurut komposisi kimia, hardenability, ukuran penampang, dan kondisi material.",
     list: [
         "AISI 4140: alloy steel commonly used for quenching and tempering.",
         "AISI 1045: medium-carbon steel with heat treatment limitations based on section size.",
