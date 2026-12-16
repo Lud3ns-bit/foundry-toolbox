@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sand Weight Calculator | Foundry Toolbox</title><link rel="stylesheet" href="../style.css">
+<style>
+.calculator{max-width:850px;margin:50px auto;padding:30px;background:var(--panel);border:1px solid var(--border)}
+.calculator h1{font-family:'Barlow Condensed';font-size:42px;margin:8px 0}
+.calculator p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px}
+.back{display:inline-block;color:var(--orange);text-decoration:none;font-size:12px;margin-bottom:20px}
+.mixer{padding:20px;margin:18px 0;background:#101214;border:1px solid var(--border)}
+.mixer h2{font-family:'Barlow Condensed';font-size:26px;margin-bottom:8px}
+.rate{color:var(--orange)!important}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;color:var(--orange);font-size:12px;margin-bottom:7px}
+input{width:100%;padding:13px;background:#191d20;border:1px solid var(--border);color:white}
+.result{margin-top:12px;color:white!important;font-size:16px!important}
+.total{margin-top:20px;padding:22px;background:#101214;border-left:4px solid var(--orange)}
+.total strong{font-size:30px;color:var(--orange)}
+button{width:100%;padding:15px;margin-top:18px;background:var(--orange);border:0;font-weight:800;cursor:pointer}
+.note{margin-top:20px;font-size:12px!important}
+@media(max-width:600px){.calculator{margin:20px 12px;padding:20px}.fields{grid-template-columns:1fr}}
+</style></head><body>
+<header class="header"><div class="logo">FOUNDRY<span> TOOLBOX</span></div><nav><a href="../index.html">Home</a><a href="../index.html#tools">Tools</a></nav></header>
+<main class="calculator">
+<a class="back" href="../index.html">← BACK TO DASHBOARD</a>
+<p class="eyebrow">MODULE 06 / SAND PREPARATION</p><h1>SAND WEIGHT CALCULATOR</h1>
+<p>Hitung estimasi berat pasir dari waktu keluarnya pasir mixer. Masukkan waktu untuk satu kali siklus discharge dan jumlah siklus.</p>
+<section class="mixer"><h2>USED SAND MIXER</h2><p class="rate">12.500 gram / 15 detik (0,8333 kg/detik)</p><div class="fields">
+<div><label for="usedTime">Waktu discharge per siklus (detik)</label><input id="usedTime" type="number" min="0" step="any" value="15"></div>
+<div><label for="usedCycles">Jumlah siklus</label><input id="usedCycles" type="number" min="0" step="1" value="1"></div>
+</div><p class="result">Berat pasir bekas: <b id="usedResult">12,500 kg</b></p></section>
+<section class="mixer"><h2>NEW SAND MIXER</h2><p class="rate">4.200 gram / 15 detik (0,28 kg/detik)</p><div class="fields">
+<div><label for="newTime">Waktu discharge per siklus (detik)</label><input id="newTime" type="number" min="0" step="any" value="15"></div>
+<div><label for="newCycles">Jumlah siklus</label><input id="newCycles" type="number" min="0" step="1" value="1"></div>
+</div><p class="result">Berat pasir baru: <b id="newResult">4,200 kg</b></p></section>
+<div class="total"><p>TOTAL BERAT PASIR DIGUNAKAN</p><strong id="grandTotal">16,700 kg</strong><p id="gramsTotal">16.700 gram</p></div>
+<button type="button" onclick="calculate()">HITUNG ULANG</button>
+<p class="note">Catatan: hasil merupakan estimasi berdasarkan kapasitas rata-rata mixer. Pastikan laju keluaran aktual dikalibrasi secara berkala.</p>
+</main>
+<script>
+const fmt=n=>n.toLocaleString('id-ID',{minimumFractionDigits:3,maximumFractionDigits:3});
+function calculate(){
+ const ut=Number(document.getElementById('usedTime').value),uc=Number(document.getElementById('usedCycles').value);
+ const nt=Number(document.getElementById('newTime').value),nc=Number(document.getElementById('newCycles').value);
+ if([ut,uc,nt,nc].some(v=>!Number.isFinite(v)||v<0)||![uc,nc].every(Number.isSafeInteger)){alert('Masukkan waktu dan jumlah siklus yang valid (siklus harus bilangan bulat).');return;}
+ const used=ut*uc*(12.5/15),fresh=nt*nc*(4.2/15),total=used+fresh;
+ document.getElementById('usedResult').textContent=fmt(used)+' kg';
+ document.getElementById('newResult').textContent=fmt(fresh)+' kg';
+ document.getElementById('grandTotal').textContent=fmt(total)+' kg';
+ document.getElementById('gramsTotal').textContent=fmt(total*1000)+' gram';
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calculate));calculate();
+</script></body></html>
