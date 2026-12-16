@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resin &amp; Catalyst Calculator | Foundry Toolbox</title><link rel="stylesheet" href="../style.css">
+<style>
+.calculator{max-width:850px;margin:50px auto;padding:30px;background:var(--panel);border:1px solid var(--border)}
+.calculator h1{font-family:'Barlow Condensed';font-size:42px;margin:8px 0}
+.calculator p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px}
+.back{display:inline-block;color:var(--orange);text-decoration:none;font-size:12px;margin-bottom:20px}
+.field{margin:20px 0}.field label{display:block;color:var(--orange);font-size:12px;margin-bottom:8px}
+.field input{width:100%;padding:14px;background:#101214;border:1px solid var(--border);color:white}
+button{width:100%;padding:15px;margin-top:8px;background:var(--orange);border:0;font-weight:800;cursor:pointer}
+.results{margin-top:24px;padding:22px;background:#101214;border-left:4px solid var(--orange)}
+.results h2{font-family:'Barlow Condensed';font-size:27px;color:var(--orange);margin-bottom:15px}
+.results p{color:#eee;margin:10px 0}.results strong{color:var(--orange)}
+.note{margin-top:20px;font-size:12px!important}
+</style></head><body>
+<header class="header"><div class="logo">FOUNDRY<span> TOOLBOX</span></div><nav><a href="../index.html">Home</a><a href="../index.html#tools">Tools</a></nav></header>
+<main class="calculator">
+<a class="back" href="../index.html">← BACK TO DASHBOARD</a>
+<p class="eyebrow">MODULE 07 / SAND BINDER CONTROL</p><h1>RESIN &amp; CATALYST CALCULATOR</h1>
+<p>Hitung persentase resin terhadap berat pasir dan persentase katalis terhadap berat resin untuk satu mold.</p>
+<div class="field"><label for="sand">BERAT PASIR (kg)</label><input id="sand" type="number" min="0" step="any" placeholder="Contoh: 25"></div>
+<div class="field"><label for="resin">BERAT RESIN (gram)</label><input id="resin" type="number" min="0" step="any" placeholder="Contoh: 250"></div>
+<div class="field"><label for="catalyst">BERAT KATALIS (gram)</label><input id="catalyst" type="number" min="0" step="any" placeholder="Contoh: 75"></div>
+<button type="button" onclick="calculate()">HITUNG KOMPOSISI →</button>
+<div class="results" aria-live="polite"><h2>HASIL PERHITUNGAN</h2>
+<p>Persentase resin terhadap pasir: <strong id="resinPct">—</strong></p>
+<p>Persentase katalis terhadap resin: <strong id="catPct">—</strong></p>
+<p>Berat pasir: <strong id="sandOut">—</strong></p><p>Berat resin: <strong id="resinOut">—</strong></p><p>Berat katalis: <strong id="catOut">—</strong></p>
+<p>Total berat campuran: <strong id="totalOut">—</strong></p></div>
+<p class="note">Rumus: Resin (%) = resin ÷ pasir × 100. Katalis (%) = katalis ÷ resin × 100. Pastikan rasio aktual tetap mengikuti spesifikasi pemasok resin dan katalis.</p>
+</main>
+<script>
+const fmt=n=>n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:3});
+function calculate(){
+ const sand=Number(document.getElementById('sand').value),resin=Number(document.getElementById('resin').value),cat=Number(document.getElementById('catalyst').value);
+ const vals=[sand,resin,cat];
+ if(vals.some(v=>!Number.isFinite(v)||v<0)||sand<=0||(resin===0&&cat>0)){alert('Isi berat pasir lebih dari 0 dan masukkan berat resin/katalis yang valid. Katalis tidak dapat dihitung jika resin 0.');return;}
+ const sandG=sand*1000, rp=resin/sandG*100,cp=resin>0?cat/resin*100:0,total=sandG+resin+cat;
+ document.getElementById('resinPct').textContent=fmt(rp)+' %';
+ document.getElementById('catPct').textContent=fmt(cp)+' %';
+ document.getElementById('sandOut').textContent=fmt(sand)+' kg ('+fmt(sandG)+' g)';
+ document.getElementById('resinOut').textContent=fmt(resin)+' g';
+ document.getElementById('catOut').textContent=fmt(cat)+' g';
+ document.getElementById('totalOut').textContent=fmt(total)+' g ('+fmt(total/1000)+' kg)';
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{if(document.getElementById('sand').value&&document.getElementById('resin').value&&document.getElementById('catalyst').value)calculate();}));
+</script></body></html>
