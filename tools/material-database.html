@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101214"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
-<title>Material Database | Foundry Toolbox</title>
+<title>Database Material | Foundry Toolbox</title>
 
 <style>
 :root {
@@ -119,7 +119,7 @@ and mechanical properties.
     <option value="Gray Cast Iron">Gray Cast Iron (FC)</option>
     <option value="Ductile Cast Iron">Ductile Cast Iron (FCD)</option>
     <option value="Carbon Steel">Carbon Steel</option>
-    <option value="Alloy Steel">Alloy Steel</option>
+    <option value="Alloy Steel">Alloy Steel</option>\n    <option value="High Manganese Steel">High Manganese Steel</option>
     <option value="High Manganese Steel">High Manganese Steel</option>
     <option value="Stainless Steel">Stainless Steel</option>
     <option value="Aluminium Alloy">Aluminium Alloy</option>
@@ -179,7 +179,7 @@ and mechanical properties.
 </div>
 
 <div class="notice">
-  <strong>Engineering Note:</strong>
+  <strong>Catatan Engineering:</strong>
   Values in this database are indicative reference values, not guaranteed
   specifications. Actual properties depend on applicable standards,
   grade requirements, casting or manufacturing process, heat treatment,
@@ -275,6 +275,36 @@ const materials = [
  chemistry:{Cu:"81–85",Sn:"6.3–7.5",Pb:"6–8",Zn:"2–4"},
  info:{standard:"UNS C93200",structure:"Lead-tin bearing bronze",note:"Typical bearing bronze reference"}
 }
+{
+ name:"SCMnH (high manganese cast steel)",category:"High Manganese Steel",density:7.85,
+ tensile:"Bergantung grade",yield:"Bergantung grade",elongation:"Bergantung grade",hardness:"Bergantung kondisi",
+ chemistry:{C:"sekitar 0.9–1.3",Mn:"sekitar 11–14",Si:"sesuai grade",P:"sesuai grade",S:"sesuai grade",Fe:"Balance"},
+ info:{standard:"JIS G 5131 family (cek grade lengkap)",structure:"Austenitik mangan tinggi",note:"Nama SCMnH saja belum menentukan sub-grade atau batas kimia final; gunakan sertifikat dan edisi standar yang berlaku.",heatTreatment:"Umumnya Solution Treatment pada kisaran sekitar 1000–1100°C lalu Water Quenching (pendinginan cepat dalam air) untuk mempertahankan struktur austenitik. Suhu tepat harus mengikuti sub-grade dan prosedur pengecoran."}
+},
+{
+ name:"SCMnCr3",category:"Alloy Steel",density:7.85,
+ tensile:"Tergantung kelas",yield:"Tergantung kelas",elongation:"Tergantung kelas",hardness:"Tergantung kelas",
+ chemistry:{C:"0.30–0.40 (referensi)",Si:"0.30–0.60 (referensi)",Mn:"1.20–1.60 (referensi)",Cr:"0.40–0.80 (referensi)",P:"≤0.040 (referensi)",S:"≤0.040 (referensi)",Fe:"Balance"},
+ info:{standard:"JIS G 5111 (verifikasi kelas dan edisi)",structure:"Baja cor paduan Mn-Cr",note:"Properti mekanis dan komposisi harus dikunci dari grade/kelas pada drawing atau sertifikat.",heatTreatment:"Dapat berupa Normalizing + Tempering atau Quenching + Tempering sesuai kelas dan sifat yang disyaratkan. Media quench (udara/oli/air) tidak boleh dipilih tanpa prosedur material."}
+},
+{
+ name:"16CrMo4 (1.7242)",category:"Alloy Steel",density:7.85,
+ tensile:"540–690 (kondisi Q&T)",yield:"≥345 (Q&T)",elongation:"≥15–20 (tergantung standar)",hardness:"160–205 HB (Q&T)",
+ chemistry:{C:"0.13–0.20",Si:"0.15–0.35",Mn:"0.50–0.80",P:"≤0.035",S:"≤0.035",Cr:"0.90–1.20",Mo:"0.20–0.30",Ni:"≤0.40",Fe:"Balance"},
+ info:{standard:"DIN / Werkstoff-Nr. 1.7242 — 16CrMo4",structure:"Baja paduan Cr-Mo",note:"Pastikan penamaan 16CrMo4 dan nomor 1.7242 cocok dengan dokumen material; jangan tertukar dengan 18CrMo4/SCM418H.",heatTreatment:"Referensi hardening sekitar 900–950°C dengan Oil Quenching, lalu Tempering sekitar 580–680°C. Siklus akhir mengikuti bentuk produk, ukuran, standar pembelian, dan target sifat."}
+},
+{
+ name:"AISI 4340",category:"Alloy Steel",density:7.85,
+ tensile:"Tergantung kondisi",yield:"Tergantung kondisi",elongation:"Tergantung kondisi",hardness:"Tergantung kondisi",
+ chemistry:{C:"0.38–0.43",Mn:"0.60–0.80",Si:"0.15–0.35",Ni:"1.65–2.00",Cr:"0.70–0.90",Mo:"0.20–0.30",Fe:"Balance"},
+ info:{standard:"AISI/SAE 4340",structure:"Baja paduan Ni-Cr-Mo",note:"Hardenability tinggi; properti akhir bergantung ukuran dan kondisi perlakuan panas.",heatTreatment:"Umumnya Quenching & Tempering (Q&T); Oil Quenching sering digunakan, kemudian Tempering sesuai target kekuatan dan ketangguhan."}
+},
+{
+ name:"AISI 8620",category:"Alloy Steel",density:7.85,
+ tensile:"Tergantung kondisi",yield:"Tergantung kondisi",elongation:"Tergantung kondisi",hardness:"Tergantung kondisi",
+ chemistry:{C:"0.18–0.23",Mn:"0.70–0.90",Si:"0.15–0.35",Ni:"0.40–0.70",Cr:"0.40–0.60",Mo:"0.15–0.25",Fe:"Balance"},
+ info:{standard:"AISI/SAE 8620",structure:"Baja paduan Ni-Cr-Mo untuk pengerasan permukaan",note:"Sering digunakan untuk gear dan komponen dengan permukaan keras serta inti tangguh.",heatTreatment:"Umumnya Carburizing, kemudian Hardening/Quenching (sering Oil Quenching) dan Low-Temperature Tempering. Siklus bergantung kedalaman case dan target kekerasan."}
+}
 ];
 
 function renderMaterials(){
@@ -325,14 +355,15 @@ function showDetails(name){
   `).join("");
 
  const info={
-  Standard:m.info.standard,
-  Microstructure:m.info.structure,
-  Notes:m.info.note,
-  Density:m.density+" g/cm³",
-  Tensile:m.tensile+" MPa",
-  Yield:m.yield+" MPa",
-  Elongation:m.elongation+"%",
-  Hardness:m.hardness
+  Standar:m.info.standard,
+  "Struktur mikro":m.info.structure,
+  Catatan:m.info.note,
+  "Heat Treatment":m.info.heatTreatment || "Tidak ada perlakuan panas khusus yang dicantumkan; ikuti kondisi material dan standar pembelian.",
+  Densitas:m.density+" g/cm³",
+  "Kekuatan tarik":m.tensile+" MPa",
+  "Kekuatan luluh":m.yield+" MPa",
+  Elongasi:m.elongation+"%",
+  Kekerasan:m.hardness
  };
 
  document.getElementById("information").innerHTML=
