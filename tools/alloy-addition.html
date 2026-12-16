@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alloy Addition Calculator | Foundry Toolbox</title><link rel="stylesheet" href="../style.css">
+<style>
+.calc{max-width:1120px;margin:42px auto;padding:28px;background:var(--panel);border:1px solid var(--border)}
+.calc h1{font:800 40px 'Barlow Condensed';margin:8px 0}.calc p{color:var(--muted);font-size:13px;line-height:1.7}
+.back{display:inline-block;color:var(--orange);text-decoration:none;font-size:12px;margin-bottom:20px}
+.shift{margin:18px 0;padding:14px 17px;background:#101214;border-left:4px solid var(--orange);color:var(--muted);font-size:12px}
+.shift b{color:var(--orange)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.field label{display:block;color:var(--orange);font-size:11px;margin-bottom:7px;font-weight:700}
+.field input{width:100%;padding:13px;background:#101214;border:1px solid var(--border);color:white;min-width:0}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;font-size:12px}
+th{color:var(--orange);font-size:10px;letter-spacing:.5px}
+td input{width:100%;min-width:80px;padding:10px;background:#101214;border:1px solid var(--border);color:white}
+td:first-child input{min-width:115px}
+.remove{background:#30363b;color:#fff;border:0;padding:8px 10px;cursor:pointer}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{padding:13px 18px;background:var(--orange);border:0;font-weight:800;cursor:pointer}
+button.secondary{background:#30363b;color:#fff}
+.results{margin-top:24px;padding:20px;background:#101214;border-left:4px solid var(--orange)}
+.results h2{font:700 26px 'Barlow Condensed';color:var(--orange);margin-bottom:12px}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{padding:15px;background:#191d20;border:1px solid var(--border);min-width:0}
+.stat span{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}
+.stat strong{color:var(--orange);font:700 23px 'Barlow Condensed';overflow-wrap:anywhere}
+.result-table{margin-top:16px}
+.status{margin-top:12px;color:#ffb07f!important}
+.note{font-size:11px!important;margin-top:18px}
+@media(max-width:700px){.calc{margin:16px 10px;padding:18px}.fields,.summary{grid-template-columns:1fr}.calc h1{font-size:33px}}
+</style></head><body>
+<header class="header"><a class="logo" href="../index.html">FOUNDRY<span> TOOLBOX</span></a><div class="header-caption">MELTING / CHEMISTRY CONTROL</div></header>
+<main class="calc">
+<a class="back" href="../index.html">← BACK TO DASHBOARD</a>
+<p class="eyebrow">MODULE 07 / MELTING</p><h1>ALLOY ADDITION CALCULATOR</h1>
+<p>Hitung estimasi kebutuhan material tambahan untuk menaikkan komposisi cairan dari hasil spektrometer aktual menuju target.</p>
+<div class="shift"><b>METODE PERHITUNGAN</b> — Menggunakan berat cairan aktual, selisih komposisi, kadar unsur dalam material tambahan, dan recovery setelah loss.</div>
+<div class="fields">
+<div class="field"><label for="product">NAMA PRODUK</label><input id="product" placeholder="Contoh: FCD 450"></div>
+<div class="field"><label for="part">NAMA / NOMOR PART</label><input id="part" placeholder="Contoh: Housing-01"></div>
+<div class="field"><label for="meltWeight">TOTAL BERAT CAIRAN AKTUAL (kg)</label><input id="meltWeight" type="number" min="0" step="any" placeholder="Contoh: 1000"></div>
+</div>
+<p>Isi satu baris untuk setiap unsur/material tambahan. Kadar material adalah kandungan unsur utama pada alloy/additive; loss adalah estimasi kehilangan unsur saat proses penambahan.</p>
+<div class="table-wrap"><table><thead><tr><th>UNSUR</th><th>MATERIAL TAMBAHAN</th><th>AKTUAL (%)</th><th>TARGET (%)</th><th>KADAR UNSUR (%)</th><th>LOSS (%)</th><th>KEBUTUHAN (gram)</th><th></th></tr></thead><tbody id="rows">
+<tr class="chem-row"><td><input class="element" value="C" aria-label="Unsur"></td><td><input class="material" value="Carburizer" aria-label="Material tambahan"></td><td><input class="actual" type="number" min="0" step="any" placeholder="3.20"></td><td><input class="target" type="number" min="0" step="any" placeholder="3.50"></td><td><input class="grade" type="number" min="0.01" max="100" step="any" placeholder="98"></td><td><input class="loss" type="number" min="0" max="99.99" step="any" placeholder="10"></td><td class="need">—</td><td><button type="button" class="remove" aria-label="Hapus baris">×</button></td></tr>
+<tr class="chem-row"><td><input class="element" value="Si" aria-label="Unsur"></td><td><input class="material" value="FeSi" aria-label="Material tambahan"></td><td><input class="actual" type="number" min="0" step="any" placeholder="1.80"></td><td><input class="target" type="number" min="0" step="any" placeholder="2.20"></td><td><input class="grade" type="number" min="0.01" max="100" step="any" placeholder="75"></td><td><input class="loss" type="number" min="0" max="99.99" step="any" placeholder="10"></td><td class="need">—</td><td><button type="button" class="remove" aria-label="Hapus baris">×</button></td></tr>
+<tr class="chem-row"><td><input class="element" value="Mn" aria-label="Unsur"></td><td><input class="material" value="FeMn" aria-label="Material tambahan"></td><td><input class="actual" type="number" min="0" step="any" placeholder="0.30"></td><td><input class="target" type="number" min="0" step="any" placeholder="0.50"></td><td><input class="grade" type="number" min="0.01" max="100" step="any" placeholder="75"></td><td><input class="loss" type="number" min="0" max="99.99" step="any" placeholder="15"></td><td class="need">—</td><td><button type="button" class="remove" aria-label="Hapus baris">×</button></td></tr>
+<tr class="chem-row"><td><input class="element" value="Cr" aria-label="Unsur"></td><td><input class="material" value="FeCr" aria-label="Material tambahan"></td><td><input class="actual" type="number" min="0" step="any" placeholder="0.10"></td><td><input class="target" type="number" min="0" step="any" placeholder="0.30"></td><td><input class="grade" type="number" min="0.01" max="100" step="any" placeholder="65"></td><td><input class="loss" type="number" min="0" max="99.99" step="any" placeholder="10"></td><td class="need">—</td><td><button type="button" class="remove" aria-label="Hapus baris">×</button></td></tr>
+</tbody></table></div>
+<div class="actions"><button type="button" id="addRow">+ TAMBAH UNSUR</button><button type="button" id="calculate">HITUNG KEBUTUHAN MATERIAL</button><button type="button" class="secondary" id="reset">RESET</button></div>
+<section class="results" aria-live="polite"><h2>HASIL PERHITUNGAN</h2>
+<div class="summary">
+<div class="stat"><span>TOTAL BERAT CAIRAN AWAL</span><strong id="startWeight">—</strong></div>
+<div class="stat"><span>TOTAL MATERIAL TAMBAHAN</span><strong id="additionTotal">—</strong></div>
+<div class="stat"><span>ESTIMASI BERAT CAIRAN AKHIR</span><strong id="finalWeight">—</strong></div>
+</div>
+<div class="result-table" id="detailResults"><p>Masukkan data spektrometer dan klik Hitung.</p></div>
+<p class="status" id="status"></p>
+</section>
+<p class="note">Rumus estimasi: kebutuhan alloy (g) = berat cairan (g) × (target − aktual) / [kadar unsur alloy × (1 − loss)]. Perhitungan mengasumsikan penambahan relatif kecil terhadap berat bath dan satu material utama untuk setiap unsur. Hasil adalah estimasi awal; lakukan penambahan bertahap, aduk/homogenkan, lalu verifikasi ulang dengan spektrometer. Jangan gunakan angka contoh sebagai rekomendasi komposisi produksi. Pastikan target mengikuti spesifikasi grade dan prosedur foundry.</p>
+</main>
+<script>
+const fmt=n=>n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+const rows=document.getElementById('rows');
+function addRow(element='',material=''){
+ const tr=document.createElement('tr');tr.className='chem-row';
+ tr.innerHTML='<td><input class="element" aria-label="Unsur" placeholder="Ni"></td><td><input class="material" aria-label="Material tambahan" placeholder="FeNi"></td><td><input class="actual" type="number" min="0" step="any" placeholder="Aktual %"></td><td><input class="target" type="number" min="0" step="any" placeholder="Target %"></td><td><input class="grade" type="number" min="0.01" max="100" step="any" placeholder="Kadar %"></td><td><input class="loss" type="number" min="0" max="99.99" step="any" placeholder="Loss %"></td><td class="need">—</td><td><button type="button" class="remove" aria-label="Hapus baris">×</button></td>';
+ tr.querySelector('.element').value=element;tr.querySelector('.material').value=material;rows.appendChild(tr);
+}
+document.getElementById('addRow').addEventListener('click',()=>addRow());
+rows.addEventListener('click',e=>{if(e.target.classList.contains('remove')){e.target.closest('tr').remove();}});
+function calculate(){
+ const weight=Number(document.getElementById('meltWeight').value);
+ const status=document.getElementById('status');
+ if(!Number.isFinite(weight)||weight<=0){alert('Masukkan total berat cairan lebih dari 0 kg.');return;}
+ let total=0,validCount=0,details=[],errors=[];
+ rows.querySelectorAll('.chem-row').forEach((tr,index)=>{
+  const name=tr.querySelector('.element').value.trim()||('Unsur '+(index+1));
+  const material=tr.querySelector('.material').value.trim()||'Material';
+  const fields=['actual','target','grade','loss'].map(cls=>tr.querySelector('.'+cls).value);
+  const cell=tr.querySelector('.need');
+  if(fields.every(v=>v==='')){cell.textContent='—';return;}
+  if(fields.some(v=>v==='')){errors.push(name+': lengkapi aktual, target, kadar, dan loss.');cell.textContent='Data belum lengkap';return;}
+  const [actual,target,grade,loss]=fields.map(Number);
+  if([actual,target,grade,loss].some(v=>!Number.isFinite(v)||v<0)||grade<=0||grade>100||loss>=100){errors.push(name+': nilai di luar batas.');cell.textContent='Periksa data';return;}
+  validCount++;
+  const delta=target-actual;
+  if(delta<=0){cell.textContent=delta===0?'0 g':'Tidak perlu tambah';details.push({name,material,actual,target,amount:0,note:delta<0?'Aktual di atas target':'Sudah sesuai'});return;}
+  const recovery=(1-loss/100)*(grade/100);
+  if(recovery<=0){errors.push(name+': recovery tidak valid.');cell.textContent='Periksa loss';return;}
+  const amount=weight*1000*(delta/100)/recovery;
+  if(!Number.isFinite(amount)){errors.push(name+': hasil tidak valid.');cell.textContent='Periksa data';return;}
+  total+=amount;cell.textContent=fmt(amount)+' g';
+  details.push({name,material,actual,target,amount,note:'Tambah '+fmt(amount)+' g'});
+ });
+ if(validCount===0){alert('Isi minimal satu baris data komposisi secara lengkap.');return;}
+ document.getElementById('startWeight').textContent=fmt(weight)+' kg';
+ document.getElementById('additionTotal').textContent=fmt(total/1000)+' kg';
+ document.getElementById('finalWeight').textContent=fmt(weight+total/1000)+' kg';
+ document.getElementById('detailResults').innerHTML='<table><thead><tr><th>UNSUR</th><th>MATERIAL</th><th>AKTUAL → TARGET</th><th>KEBUTUHAN</th><th>STATUS</th></tr></thead><tbody>'+details.map(d=>'<tr><td>'+safe(d.name)+'</td><td>'+safe(d.material)+'</td><td>'+fmt(d.actual)+'% → '+fmt(d.target)+'%</td><td>'+fmt(d.amount)+' g</td><td>'+d.note+'</td></tr>').join('')+'</tbody></table>';
+ status.textContent=errors.length?'Perlu diperiksa: '+errors.join(' '):'Perhitungan selesai. Verifikasi hasil dengan analisa spektrometer setelah penambahan.';
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{
+ document.getElementById('product').value='';document.getElementById('part').value='';document.getElementById('meltWeight').value='';
+ rows.innerHTML='';['C|Carburizer','Si|FeSi','Mn|FeMn','Cr|FeCr'].forEach(v=>{const [a,b]=v.split('|');addRow(a,b);});
+ document.querySelectorAll('.need').forEach(c=>c.textContent='—');
+ ['startWeight','additionTotal','finalWeight'].forEach(id=>document.getElementById(id).textContent='—');
+ document.getElementById('detailResults').innerHTML='<p>Masukkan data spektrometer dan klik Hitung.</p>';document.getElementById('status').textContent='';
+});
+</script></body></html>
